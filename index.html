@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NepaSmart</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>NepaSmart</h1>
+        <p>Track your electricity units, top up quickly, and get alerts before power runs out.</p>
+      </header>
+
+      <section class="card grid two">
+        <div>
+          <h2>Meter Connection</h2>
+          <label for="meterId">Meter ID</label>
+          <input id="meterId" placeholder="e.g. KAD-1023-NEPA" />
+          <button id="connectMeterBtn">Connect Meter</button>
+          <p id="meterStatus" class="muted">No meter connected yet.</p>
+        </div>
+
+        <div>
+          <h2>Card Auto Top-Up</h2>
+          <label for="cardNumber">Card Number</label>
+          <input id="cardNumber" placeholder="**** **** **** 1234" />
+          <label for="autoAmount">Auto top-up amount (₦)</label>
+          <input id="autoAmount" type="number" min="100" step="100" value="5000" />
+          <button id="saveCardBtn">Save Card & Enable Auto Top-Up</button>
+          <p id="cardStatus" class="muted">Card not connected.</p>
+        </div>
+      </section>
+
+      <section class="card grid stats">
+        <div>
+          <h3>Available Units</h3>
+          <p id="unitsValue" class="value">50.0 kWh</p>
+        </div>
+        <div>
+          <h3>Drain Rate</h3>
+          <label for="drainRate">kWh per hour</label>
+          <input id="drainRate" type="number" min="0.1" step="0.1" value="1.2" />
+        </div>
+        <div>
+          <h3>Estimated Time Left</h3>
+          <p id="timeLeft" class="value">41h 40m</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Top Up Now</h2>
+        <label for="topUpAmount">Amount (₦)</label>
+        <input id="topUpAmount" type="number" min="100" step="100" value="2000" />
+        <button id="topUpBtn">Buy NEPA Units</button>
+        <p class="muted">Conversion used in demo: ₦100 = 1 kWh.</p>
+      </section>
+
+      <section class="card">
+        <h2>Notifications</h2>
+        <ul id="notifications"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
